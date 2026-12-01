@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 *.log
 .DS_Store
 .env
@@ -22,3 +23,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+=======
+data/
+__pycache__/
+*.pyc
+.venv/
+>>>>>>> 19b8952 (Initial commit)
