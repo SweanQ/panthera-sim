@@ -1,64 +1,21 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Panthera Catalog v5 — mulai di sini
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ekstrak ZIP ke folder baru. Jika sudah ada data transaksi, hentikan server lama terlebih dahulu, lalu salin folder `data` lama ke folder proyek ini sebelum menjalankan. ZIP ini sengaja tidak menyertakan database kerja. Server akan membuat database kosong jika tidak ada.
 
-## About Laravel
+Klik dua kali `Jalankan Panthera.bat`. Launcher v5 memakai port **8767** supaya tidak tertukar dengan server lama di 8766; browser dibuka hanya setelah server berhasil bind. Alternatif PowerShell:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+```powershell
+python -m pip install -r requirements.txt
+$env:PANTHERA_PORT = "8767"
+python app.py --open-browser
+```
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Halaman pelanggan: http://127.0.0.1:8767/pesan (tanpa hash untuk beranda). Admin: http://127.0.0.1:8767/. Tanpa variabel port, `python app.py` default 8767. Footer pelanggan menampilkan `Katalog v5`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Beranda memakai GIF Nongkrong non-looping, tiga ilustrasi model full-body transparan, serta frame statis untuk reduced motion. Seluruh foto asli tetap disimpan di `static/assets/`, termasuk foto model 1312 terbaru. Empat desain memiliki halaman detail dan pengisian awal formulir. Harga belum ditetapkan; mockup kaos polos hanya dipakai untuk pilihan warna dan inspirasi.
 
-## Learning Laravel
+## Dokumentasi versi sebelumnya
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
 # Panthera
 
 Aplikasi internal untuk admin dan pegawai usaha sablon. Backend Python, database SQLite, frontend HTML/CSS/JavaScript, invoice PDF menggunakan ReportLab. Tidak memerlukan Node.js atau layanan berbayar untuk menjalankan aplikasi.
@@ -66,7 +23,7 @@ Aplikasi internal untuk admin dan pegawai usaha sablon. Backend Python, database
 ## Menjalankan di Windows
 
 1. Klik dua kali **Jalankan Panthera.bat**. Python 3.10 atau lebih baru harus tersedia. Saat pertama dijalankan, pustaka ReportLab dipasang jika belum ada.
-2. Buka http://127.0.0.1:8765. Biarkan terminal tetap terbuka selama aplikasi digunakan. Bila browser terbuka sebelum server siap, muat ulang halaman.
+2. Buka http://127.0.0.1:8767. Biarkan terminal tetap terbuka selama aplikasi digunakan. Bila browser terbuka sebelum server siap, muat ulang halaman.
 3. Buat akun admin pertama. Tidak ada akun atau password bawaan.
 4. Buka menu **Tim** untuk membuat akun pegawai.
 
@@ -81,7 +38,7 @@ python app.py
 
 ### Pemesanan pelanggan
 
-Buka `/pesan` pada alamat aplikasi, misalnya http://127.0.0.1:8765/pesan. Pelanggan tidak perlu akun staf. Formulir meminta produk, jumlah, warna, ukuran, desain, target selesai, dan kontak. Harga tidak dikarang atau ditentukan oleh pelanggan; admin mengonfirmasinya melalui menu **Permintaan pelanggan**.
+Buka `/pesan` pada alamat aplikasi, misalnya http://127.0.0.1:8767/pesan. Pelanggan tidak perlu akun staf. Formulir meminta produk, jumlah, warna, ukuran, desain, target selesai, dan kontak. Harga tidak dikarang atau ditentukan oleh pelanggan; admin mengonfirmasinya melalui menu **Permintaan pelanggan**.
 
 Setelah mengirim, pelanggan mendapat kode akses pribadi dan tombol menyimpan bukti permintaan. Kode tersebut digunakan di **Cek pesanan** untuk melihat harga yang dikonfirmasi, pembayaran, sisa tagihan, progres, jumlah revisi, serta mengunduh invoice PDF. Pemegang kode bisa membaca rincian pesanan tersebut, jadi simpan secara pribadi. Tautan tidak dikirim otomatis melalui WhatsApp atau email.
 
@@ -117,7 +74,7 @@ Database dibuat otomatis di `data/panthera.db` saat server pertama kali dijalank
 
 Untuk mencadangkan, hentikan server dengan Ctrl+C lalu salin seluruh folder `data` ke lokasi cadangan. Untuk memulihkan, hentikan server lalu ganti folder `data` dengan cadangan yang dipilih. Jangan menggabungkan database secara manual.
 
-Aplikasi secara bawaan hanya menerima koneksi dari komputer ini. Untuk beberapa perangkat dalam jaringan lokal tepercaya, administrator jaringan dapat mengatur `PANTHERA_HOST=0.0.0.0` dan firewall, lalu perangkat lain mengakses IP komputer server pada port 8765. Untuk penggunaan jaringan dengan data nyata, pasang HTTPS dan server WSGI produksi; peluncur bawaan memakai server lokal Python dan belum dikonfigurasi untuk internet publik. Semua perangkat harus menggunakan server dan database yang sama.
+Aplikasi secara bawaan hanya menerima koneksi dari komputer ini. Untuk beberapa perangkat dalam jaringan lokal tepercaya, administrator jaringan dapat mengatur `PANTHERA_HOST=0.0.0.0` dan firewall, lalu perangkat lain mengakses IP komputer server pada port 8767. Untuk penggunaan jaringan dengan data nyata, pasang HTTPS dan server WSGI produksi; peluncur bawaan memakai server lokal Python dan belum dikonfigurasi untuk internet publik. Semua perangkat harus menggunakan server dan database yang sama.
 
 Variabel opsional: `PANTHERA_HOST`, `PANTHERA_PORT`, `PANTHERA_DB`. Pengaturan database pengujian terpisah menjaga data kerja tetap bersih.
 
@@ -131,4 +88,41 @@ python -m unittest discover -s tests -v
 ```
 
 Pengujian menggunakan database sementara terpisah. Mencakup penguncian DP, pembulatan, revisi maksimal, permintaan bersamaan, hak akses, penugasan, tahapan produksi, pelunasan, transaksi ganda, CSV, PDF, CSRF, sesi, dan pembatasan percobaan login.
->>>>>>> 19b8952 (Initial commit)
+
+## Struktur proyek setelah perapian
+
+- `app.py`: peluncur server dan entrypoint WSGI.
+- `panthera/`: konfigurasi, koneksi database, validasi, routing, akun, pesanan, pelanggan, kas, dan invoice.
+- `static/`: HTML, CSS, JavaScript dan aset gambar. `base.css` dipertahankan untuk kompatibilitas rute lama; tidak diimpor oleh halaman aktif.
+- `tests/`: pengujian otomatis dengan database sementara.
+- `docs/`: dokumentasi produk, desain, riwayat verifikasi, dan log desain lama.
+- `data/`: SQLite lokal. Jangan commit atau membagikan database kerja.
+
+Tidak ada perubahan skema atau migrasi database. Untuk memperbarui instalasi yang sudah dipakai, hentikan server, cadangkan folder `data`, lalu salin folder data asli ke instalasi baru. Jangan menimpa database kerja dengan database kosong dari paket.
+
+Riwayat pemeriksaan sebelum perapian ada di `docs/VERIFIKASI.md`; pemeriksaan perapian ada di `docs/PERAPIAN.md`.
+
+## Showcase dan halaman login baru
+
+Halaman `/pesan` kini membuka Beranda publik. Navigasi menyediakan `#koleksi`, `#inspirasi`, `#pesan` (formulir), dan `#lacak` (cek pesanan). Pilihan detail warna di koleksi dapat mengisi produk dan warna pada formulir. Tiga contoh warna berasal dari potongan mockup yang sudah ada, bukan foto portofolio atau daftar stok. Inspirasi menunjukkan ilustrasi posisi sablon. Harga dan spesifikasi tetap dikonfirmasi admin.
+
+Halaman `/` menampilkan login staf dengan layout layar penuh, branding gelap, form terang, serta tombol lihat/sembunyikan password. Aturan akses, endpoint API, dan skema database tidak berubah. Perubahan ini tidak menambah pembayaran daring, pengelolaan katalog melalui admin, maupun upload desain.
+
+Verifikasi pembaruan: 19 pengujian backend lulus, sintaks JavaScript lulus, dan sembilan rute halaman, CSS, JavaScript, serta aset diperiksa dengan respons HTTP 200 menggunakan database sementara. Chromium headless mengalami timeout; pemeriksaan visual, interaksi browser dan responsivitas belum terverifikasi ulang. Tidak menggunakan Playwright.
+
+## Navigasi ringkas dan showcase Nongkrong
+
+Lihat `docs/NAVIGASI.md`. Logo pelanggan menuju beranda, setiap kartu koleksi punya satu tautan, dan detail Nongkrong menampilkan depan/belakang bersama serta foto pemakaian.
+
+
+## Katalog v4 — foto model
+
+Pada layar desktop minimal 1500 piksel CSS, foto model tampak depan dan belakang mengapit hero GIF. Pada layar yang lebih sempit, keduanya berada berdampingan di bawah hero. Detail koleksi Nongkrong menampilkan kedua foto. Seluruh katalog lama dan aturan bisnis dipertahankan. Foto depan disalin dari aset pengguna; foto belakang menggunakan file yang identik dengan unggahan terbaru. Pada versi v4 port launcher adalah 8766; versi v5 memakai 8767.
+
+## Katalog v5 (24 November 2026)
+
+- Hero menampilkan tiga ilustrasi model full-body transparan (Nongkrong depan/belakang dan 1312 depan). Aset dibuat dengan AI berdasarkan foto yang diberikan, sehingga detail grafis dan bagian kaki dapat berbeda dari foto asli. Seluruh foto asli tetap tersedia; foto model 1312 ditambahkan pada detail produk.
+- Layar lebar menampilkan model di sisi kiri/kanan, layar lebih sempit menempatkan ketiganya di bawah hero. Gradasi emas lembut dan bayangan menyatukan model dengan latar.
+- GIF tanpa ekstensi loop; tampil sekali pada kunjungan pertama ke beranda dalam satu dokumen. Navigasi kembali ke beranda menampilkan frame akhir; refresh browser dapat memutar ulang sekali. Preferensi reduced motion menampilkan frame akhir langsung. Tombol putar/jeda dihapus.
+- Dashboard admin menggunakan transisi fade/slide 220 ms setelah konten berhasil dimuat; preferensi reduced motion dihormati.
+- Port bawaan dan launcher: 8767. ZIP berisi file proyek langsung (tidak bertingkat), tanpa database kerja. Cadangkan data lama dan salin folder data sebelum menjalankan jika ingin meneruskan transaksi.

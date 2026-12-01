@@ -10,6 +10,7 @@ if errorlevel 1 (
     exit /b 1
   )
 )
-start "" "http://127.0.0.1:8765"
-python app.py
+set "PANTHERA_PORT=8767"
+python app.py --open-browser
+if errorlevel 1 echo Server gagal dimulai. Periksa apakah port 8767 sudah dipakai.
 pause

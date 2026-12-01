@@ -89,6 +89,16 @@ class BusinessRules(unittest.TestCase):
         self.assertEqual(self.pay(self.order['total'])[0],400)
         self.assertEqual(self.admin.call(self.path)[1]['paid'],100)
 
+    def test_duplicate_payment_rejects_non_text_note(self):
+        key = str(uuid.uuid4())
+        self.assertEqual(self.pay(100, key)[0], 200)
+        status, _ = self.admin.call(self.path+'/payments', {
+            'amount': 100, 'method': 'Transfer', 'note': 42,
+            'request_key': key,
+        })
+        self.assertEqual(status, 400)
+        self.assertEqual(self.admin.call(self.path)[1]['paid'], 100)
+
     def test_concurrent_payments_cannot_overpay(self):
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             statuses=list(pool.map(lambda _:self.pay(self.order['total'])[0],range(2)))
