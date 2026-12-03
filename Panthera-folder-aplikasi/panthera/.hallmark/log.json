@@ -1,0 +1,12 @@
+{
+  "review": "in-thread visual review with native Chrome, desktop and mobile",
+  "mode": "redesign",
+  "scope": "app",
+  "nav": "dark logo masthead and task tabs",
+  "validation": "18 backend tests passed; static 0 FAIL, 0 REFLEX, 0 WARN",
+  "playwright": false,
+  "depth": "full",
+  "signature": "deposit-gated production ledger",
+  "theme": "Panthera brand",
+  "imagery": "user supplied logo and existing labeled shirt mockup"
+}
