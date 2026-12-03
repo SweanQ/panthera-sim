@@ -1,0 +1,20 @@
+{
+  "findings": {
+    "fonts": "Segoe UI system stack",
+    "brand": "User supplied logo4.png, white and #f9b50c",
+    "framework": "Python SQLite HTML CSS JavaScript"
+  },
+  "preserve": [
+    "routes",
+    "forms",
+    "business rules",
+    "existing shirt mockup label"
+  ],
+  "scanned": "2026-11-24",
+  "introduce": [
+    "original logo asset",
+    "charcoal header",
+    "gold action color",
+    "shared design documentation"
+  ]
+}

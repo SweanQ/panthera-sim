@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252B34"/><stop offset="1" stop-color="#14171D"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ECE8DF"/><stop offset="1" stop-color="#B9B3A9"/></linearGradient>
+  </defs>
+  <rect width="520" height="520" rx="34" fill="url(#bg)"/>
+  <circle cx="260" cy="240" r="168" fill="#FFFFFF" opacity=".035"/>
+  <path d="m176 130 57-22c9 18 19 27 27 27s18-9 27-27l57 22 63 67-48 42-29-27v168H190V212l-29 27-48-42 63-67Z" fill="url(#shirt)" stroke="#F8F5EE" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M233 108c4 18 13 27 27 27s23-9 27-27" fill="none" stroke="#8B877F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M190 212v168m140-168v168" stroke="#8E8A82" stroke-opacity=".5" stroke-width="3"/>
+  <text x="260" y="300" fill="#262A31" text-anchor="middle" font-family="Arial,sans-serif" font-size="35" font-weight="800" letter-spacing="8">PANTHERA</text>
+  <text x="260" y="333" fill="#555A63" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="5">CUSTOM APPAREL</text>
+</svg>
