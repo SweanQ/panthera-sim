@@ -3,6 +3,7 @@ import pantheraMark from './assets/panthera-mark.svg';
 import teeImage from './assets/product-tee.svg';
 import jerseyImage from './assets/product-jersey.svg';
 import hoodieImage from './assets/product-hoodie.svg';
+import AdminApp from './admin/AdminApp.jsx';
 
 const products = [
   {
@@ -59,6 +60,10 @@ function BagIcon() {
 }
 
 function App() {
+  return window.location.pathname.startsWith('/staff') ? <AdminApp /> : <LandingPage />;
+}
+
+function LandingPage() {
   const [activeCategory, setActiveCategory] = useState('Semua');
   const [search, setSearch] = useState('');
   const [cartItems, setCartItems] = useState({});
@@ -132,6 +137,7 @@ function App() {
           <a href="#home">Beranda</a>
           <a href="#catalog">Koleksi</a>
           <a href="#story">Tentang kami</a>
+          <a href="/staff/login">Portal staf</a>
         </nav>
 
         <button
