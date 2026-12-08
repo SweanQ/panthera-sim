@@ -5,7 +5,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('shows the public landing page and product catalog without authentication', function () {
+it('shows the branded landing page and database catalog without authentication', function () {
     Product::create([
         'name' => 'Kaos Custom Panthera',
         'material' => 'Cotton Combed 24s',
@@ -15,14 +15,19 @@ it('shows the public landing page and product catalog without authentication', f
 
     $this->get('/')
         ->assertOk()
-        ->assertSee('Kaos Custom Panthera')
-        ->assertSee('Cotton Combed 24s')
-        ->assertSee('Mulai Rp 85.000')
-        ->assertSee(route('login'), false);
+        ->assertSeeText('Kaosmu. Identitasmu.')
+        ->assertSee(asset('images/panthera/model-nongkrong-front.webp'), false)
+        ->assertSee(asset('css/panthera-landing.css'), false)
+        ->assertSeeText('Kaos Custom Panthera')
+        ->assertSeeText('Cotton Combed 24s')
+        ->assertSeeText('Mulai Rp 85.000')
+        ->assertSee(route('login'), false)
+        ->assertDontSee('images.unsplash.com');
 });
 
 it('shows an empty state when there are no products', function () {
     $this->get('/')
         ->assertOk()
-        ->assertSee('Koleksi sedang disiapkan');
+        ->assertSeeText('Koleksi sedang disiapkan')
+        ->assertDontSeeText('Mulai Rp');
 });
