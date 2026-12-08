@@ -9,7 +9,11 @@ use App\Models\Product;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class OrderController extends Controller
 {
@@ -51,17 +55,6 @@ class OrderController extends Controller
             'design_file' => 'nullable|image|max:2048',
         ]);
 
-        if ($validated['customer_mode'] === 'new') {
-            $customer = Customer::create([
-                'name' => $validated['new_customer_name'],
-                'whatsapp_number' => $validated['new_whatsapp_number'],
-                'address' => $validated['new_address'] ?? null,
-            ]);
-            $customerId = $customer->id;
-        } else {
-            $customerId = $validated['customer_id'];
-        }
-
         $product = Product::findOrFail($validated['product_id']);
         $totalPrice = $product->base_price * $validated['quantity'];
         $minDp = 0.5 * $totalPrice;
@@ -75,33 +68,59 @@ class OrderController extends Controller
         $designPath = null;
         if ($request->hasFile('design_file')) {
             $designPath = $request->file('design_file')->store('designs', 'public');
+
+            if ($designPath === false) {
+                throw ValidationException::withMessages([
+                    'design_file' => 'Berkas desain belum bisa disimpan. Coba lagi.',
+                ]);
+            }
         }
 
         $paymentStatus = $validated['dp_amount'] >= $totalPrice ? 'lunas' : 'dp_50';
 
-        $order = Order::create([
-            'order_code' => 'PNT-' . now()->format('Ym') . '-' . strtoupper(Str::random(4)),
-            'customer_id' => $customerId,
-            'product_id' => $product->id,
-            'user_id' => Auth::id(),
-            'size' => $validated['size'],
-            'color' => $validated['color'],
-            'quantity' => $validated['quantity'],
-            'total_price' => $totalPrice,
-            'design_file' => $designPath,
-            'revision_count' => 0,
-            'payment_status' => $paymentStatus,
-            'production_status' => 'desain_disetujui',
-            'order_source' => 'manual_web',
-        ]);
+        try {
+            $order = DB::transaction(function () use ($validated, $product, $totalPrice, $designPath, $paymentStatus) {
+                $customerId = $validated['customer_mode'] === 'new'
+                    ? Customer::create([
+                        'name' => $validated['new_customer_name'],
+                        'whatsapp_number' => $validated['new_whatsapp_number'],
+                        'address' => $validated['new_address'] ?? null,
+                    ])->id
+                    : $validated['customer_id'];
 
-        Payment::create([
-            'order_id' => $order->id,
-            'payment_type' => $paymentStatus === 'lunas' ? 'pelunasan' : 'dp',
-            'amount' => $validated['dp_amount'],
-            'payment_method' => $validated['payment_method'],
-            'payment_date' => now()->toDateString(),
-        ]);
+                $order = Order::create([
+                    'order_code' => 'PNT-' . now()->format('Ym') . '-' . strtoupper(Str::random(4)),
+                    'customer_id' => $customerId,
+                    'product_id' => $product->id,
+                    'user_id' => Auth::id(),
+                    'size' => $validated['size'],
+                    'color' => $validated['color'],
+                    'quantity' => $validated['quantity'],
+                    'total_price' => $totalPrice,
+                    'design_file' => $designPath,
+                    'revision_count' => 0,
+                    'payment_status' => $paymentStatus,
+                    'production_status' => 'desain_disetujui',
+                    'order_source' => 'manual_web',
+                ]);
+
+                Payment::create([
+                    'order_id' => $order->id,
+                    'payment_type' => $paymentStatus === 'lunas' ? 'pelunasan' : 'dp',
+                    'amount' => $validated['dp_amount'],
+                    'payment_method' => $validated['payment_method'],
+                    'payment_date' => now()->toDateString(),
+                ]);
+
+                return $order;
+            });
+        } catch (Throwable $exception) {
+            if ($designPath) {
+                rescue(fn () => Storage::disk('public')->delete($designPath));
+            }
+
+            throw $exception;
+        }
 
         return redirect()->route('orders.index')->with('success', 'Pesanan ' . $order->order_code . ' berhasil dicatat & Invoice siap dicetak.');
     }
