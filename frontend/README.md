@@ -1,48 +1,34 @@
 # Panthera Frontend
 
-React + Vite application kept separate from the Laravel application at the repository root.
+Katalog React + Vite menggunakan Laravel 12 di root repositori sebagai backend.
 
-## Requirements
+## Menjalankan katalog
 
-- Node.js 20.19+ or 22.12+
-- npm
+Siapkan koneksi MySQL Laravel di file lokal `.env`. Jalankan `php artisan migrate` pada database proyek. Untuk database pengembangan baru, jalankan `php artisan db:seed` agar tersedia produk contoh. Mulai Laravel dari root repositori.
 
-## Development
+```sh
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-```bash
+Di terminal terpisah, gunakan Node.js 20.19+ atau 22.12+ dan jalankan:
+
+```sh
 cd frontend
 npm ci
 npm run dev
 ```
 
-Vite listens on `http://localhost:5173`. The port is intentionally fixed to match the project Kanban acceptance criteria.
+Buka http://localhost:5173. Vite meneruskan `/api/products` ke Laravel di `http://127.0.0.1:8000`. Untuk alamat Laravel yang berbeda, atur variabel lingkungan `PANTHERA_API_TARGET` sebelum menjalankan Vite. Di PowerShell, contohnya `$env:PANTHERA_API_TARGET = 'http://127.0.0.1:8011'`.
 
-## Production build
+## Build dan preview
 
-```bash
+```sh
 npm run build
 npm run preview
 ```
 
-## Structure
+Laravel perlu tetap berjalan selama preview. Saat hasil build dipasang pada server produksi, konfigurasi server perlu meneruskan `/api/*` pada origin yang sama ke Laravel.
 
-```text
-frontend/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── styles.css
-├── index.html
-├── package.json
-└── vite.config.js
-```
+## Data dan aset
 
-## Assets
-
-The logo and product images in `src/assets` come from `static/assets` in the provided `Panthera-React.zip`. This change does not include the Python backend, database, Vercel files, or prototype source.
-
-## Laravel integration
-
-The frontend is currently an independent Vite app. Connect it to Laravel only after the backend API and CORS work is merged into `dev`. Do not change the root Laravel Vite configuration for this separate frontend.
+Kartu katalog menampilkan nama, bahan, dan harga dasar dari respons `GET /api/products`. Logo dan foto contoh pada bagian pembuka berasal dari aset Panthera dalam `src/assets`. Skema produk saat ini belum menyimpan gambar per produk.
