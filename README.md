@@ -1,59 +1,52 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PANTHERA
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem informasi manajemen usaha custom apparel untuk mencatat pesanan, pembayaran, revisi desain, dan status produksi. Laravel 12 dan Blade melayani landing publik dan portal staf. Katalog React berada di `frontend/` dan membaca API Laravel.
 
-## About Laravel
+## Versi untuk demo
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Gunakan [`dev`](https://github.com/SweanQ/panthera-sim/tree/dev) untuk demo lokal. [PR #24](https://github.com/SweanQ/panthera-sim/pull/24) menambahkan branding dan foto Panthera pada landing Blade di `/`.
+- [PR #22](https://github.com/SweanQ/panthera-sim/pull/22) menambahkan katalog React dan `GET /api/products`. Portal staf dan dashboard dijalankan melalui Laravel.
+- [Panthera RPL Kanban](https://github.com/users/SweanQ/projects/1) mencatat progres issue dan review.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Menjalankan Laravel di komputer lokal
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Siapkan PHP 8.2+, Composer, Node.js 20.19+ atau 22.12+, npm, dan MySQL/MariaDB lokal. Aktifkan `pdo_mysql` untuk MySQL dan `pdo_sqlite` untuk tes otomatis atau demo SQLite.
 
-## Learning Laravel
+```powershell
+git clone --branch dev https://github.com/SweanQ/panthera-sim.git
+cd panthera-sim
+composer install
+if (-not (Test-Path .env)) {
+    Copy-Item .env.example .env
+    php artisan key:generate
+}
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Jalankan `key:generate` hanya saat pertama menyiapkan `.env` lokal tanpa kunci aplikasi.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Buat basis data demo MySQL kosong, misalnya `panthera_demo`. Atur `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` sesuai koneksi lokal. Untuk alternatif SQLite, buat file kosong `database/panthera-demo.sqlite` dan atur `DB_CONNECTION=sqlite` serta `DB_DATABASE` ke path absolut file tersebut. Gunakan basis data demo terpisah karena seeder membuat akun dan data contoh.
 
-## Laravel Sponsors
+```powershell
+php artisan migrate --seed
+npm ci
+npm run build
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Buka `http://127.0.0.1:8000`, lalu pilih **Portal staf** untuk login. Akun admin dan pegawai demo ditentukan di [`DatabaseSeeder.php`](database/seeders/DatabaseSeeder.php). Gunakan akun dan data itu di lingkungan demo lokal saja.
 
-### Premium Partners
+## Skenario demo
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Langkah | Hasil yang diharapkan |
+| --- | --- |
+| Buka `/` tanpa login. | Landing Blade menampilkan katalog dari basis data serta tautan ke portal staf. |
+| Sebagai admin, buka `/orders/create` dan pilih 10 Kaos Custom Sablon Plastisol dengan harga seed Rp85.000 per potong. | Total pesanan Rp850.000. DP Rp425.000 diterima, sedangkan DP di bawahnya ditolak. |
+| Tambah revisi empat kali pada pesanan yang sama. | Revisi keempat ditolak dan jumlah revisi tetap tiga. |
+| Ubah status produksi, lalu unduh invoice sebagai admin. | Status tampil di dashboard dan invoice dapat dibuka sebagai PDF. |
+| Login sebagai pegawai dan buka `/reports`. | HTTP 403. |
 
-## Contributing
+## Katalog React dan tes
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Biarkan Laravel berjalan di port 8000. Di terminal baru, jalankan `cd frontend`, `npm ci`, lalu `npm run dev` dan buka `http://localhost:5173`. Detail proxy dan build ada di [panduan frontend](frontend/README.md).
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Dari root, jalankan `php artisan test`. [`phpunit.xml`](phpunit.xml) mengatur `DB_CONNECTION=sqlite` dan `DB_DATABASE=:memory:`. Pengujian lokal terdokumentasi di [PR #22](https://github.com/SweanQ/panthera-sim/pull/22) dan [PR #24](https://github.com/SweanQ/panthera-sim/pull/24).
