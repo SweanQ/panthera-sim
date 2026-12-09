@@ -5,12 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Panthera — Custom Apparel Management</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #f4f4f5; }
-    </style>
+    @vite('resources/css/app.css')
 </head>
 <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-white selection:text-black">
     <!-- Top Navigation Bar -->
