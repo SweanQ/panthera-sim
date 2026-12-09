@@ -21,19 +21,25 @@
             <div class="masthead-links">
                 <a class="section-link" href="#koleksi">Katalog</a>
                 <a class="section-link" href="#inspirasi">Inspirasi</a>
+                <a class="section-link" href="#kontak">Kontak</a>
                 <a class="portal-link" href="{{ auth()->check() ? route('dashboard') : route('login') }}">Portal staf</a>
             </div>
         </nav>
     </header>
 
     <main id="konten" tabindex="-1">
+        @php($whatsappUrl = 'https://wa.me/6281283207532')
+
         <section class="hero" aria-labelledby="hero-title">
             <div class="shell hero-layout">
                 <div class="hero-copy">
                     <p class="eyebrow">Studio sablon &amp; apparel custom</p>
                     <h1 id="hero-title">Kaosmu. <span>Identitasmu.</span></h1>
                     <p class="hero-description">Bikin kaos untuk komunitas, tim, atau brand dengan desain yang membawa ceritamu.</p>
-                    <a class="primary-link" href="#koleksi">Lihat katalog <span aria-hidden="true">↘</span></a>
+                    <div class="hero-actions">
+                        <a class="primary-link" href="{{ $whatsappUrl }}">Chat WhatsApp <span class="action-arrow action-arrow-out" aria-hidden="true"></span></a>
+                        <a class="catalog-link" href="#koleksi">Lihat katalog <span class="action-arrow action-arrow-down" aria-hidden="true"></span></a>
+                    </div>
                 </div>
 
                 <figure class="hero-gallery">
@@ -72,6 +78,21 @@
                     @endforeach
                 </ul>
             @endif
+        </section>
+
+        <section class="shell content-section contact-section" id="kontak" aria-labelledby="contact-title">
+            <div class="contact-panel">
+                <div class="contact-copy">
+                    <h2 id="contact-title">Hubungi Panthera</h2>
+                    <p>Tanyakan bahan, jumlah, atau desain lewat WhatsApp.</p>
+                </div>
+                <div class="contact-actions">
+                    <a class="primary-link" href="{{ $whatsappUrl }}">WhatsApp <span class="action-arrow action-arrow-out" aria-hidden="true"></span></a>
+                    <a class="contact-link" href="https://www.instagram.com/panthera.jambi/">Instagram <span class="action-arrow action-arrow-out" aria-hidden="true"></span></a>
+                    <a class="contact-link" href="https://shopee.co.id/panthera.sablon">Shopee <span class="action-arrow action-arrow-out" aria-hidden="true"></span></a>
+                    <a class="contact-link" href="https://www.tiktok.com/@panthera.production">TikTok <span class="action-arrow action-arrow-out" aria-hidden="true"></span></a>
+                </div>
+            </div>
         </section>
 
         <section class="design-section" id="inspirasi" aria-labelledby="design-title">
