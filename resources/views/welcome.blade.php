@@ -12,7 +12,7 @@
 <body>
     <a class="skip-link" href="#konten">Lewati navigasi</a>
 
-    <header class="site-header">
+    <header class="site-header" id="atas" tabindex="-1">
         <nav class="shell masthead" aria-label="Navigasi utama">
             <a class="brand" href="{{ route('home') }}" aria-label="Panthera, beranda">
                 <img src="{{ asset('images/panthera/logo-panthera.png') }}" alt="" width="44" height="44">
@@ -21,6 +21,7 @@
             <div class="masthead-links">
                 <a class="section-link" href="#koleksi">Katalog</a>
                 <a class="section-link" href="#inspirasi">Inspirasi</a>
+                <a class="section-link" href="#proses">Cara kerja</a>
                 <a class="section-link" href="#kontak">Kontak</a>
                 <a class="portal-link" href="{{ auth()->check() ? route('dashboard') : route('login') }}">Portal staf</a>
             </div>
@@ -126,7 +127,7 @@
             </div>
         </section>
 
-        <section class="shell content-section process-section" id="proses" aria-labelledby="process-title">
+        <section class="shell content-section process-section" id="proses" aria-labelledby="process-title" tabindex="-1">
             <h2 id="process-title">Dari desain ke produksi</h2>
             <ol>
                 <li><strong>Pilih apparel</strong><span>Tentukan produk, bahan, dan jumlah yang dibutuhkan.</span></li>
@@ -139,7 +140,7 @@
     <footer class="site-footer">
         <div class="shell footer-layout">
             <span>© {{ date('Y') }} Panthera Custom Apparel</span>
-            <a href="#proses">Cara kerja</a>
+            <a href="#atas">Kembali ke atas</a>
         </div>
     </footer>
 </body>

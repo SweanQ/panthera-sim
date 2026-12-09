@@ -317,10 +317,23 @@ section[id] { scroll-margin-top: 1rem; }
     .catalog-grid, .design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 770px) {
+    .masthead {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .6rem;
+        padding-block: .8rem;
+    }
+    .masthead-links { flex-wrap: wrap; gap: .35rem .8rem; }
+    .masthead .section-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+}
+
 @media (max-width: 670px) {
     .shell { width: calc(100% - 2rem); }
-    .masthead { min-height: 4.3rem; }
-    .masthead .section-link { display: none; }
     .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1.85rem; }
     .hero h1 { font-size: clamp(3rem, 13vw, 5.4rem); }
     .hero-description { margin-top: 1rem; }
