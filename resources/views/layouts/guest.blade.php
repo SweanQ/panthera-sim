@@ -13,16 +13,22 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <style>
+            .guest-brand { display: flex; align-items: center; gap: 12px; }
+            .guest-brand img { display: block; width: 48px; height: 48px; flex: none; object-fit: contain; }
+            .guest-brand-name { color: #fff; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.18em; white-space: nowrap; }
+        </style>
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+    <body class="font-sans text-zinc-100 antialiased">
+        <div class="min-h-screen flex flex-col sm:justify-center items-center px-6 py-10 bg-zinc-950">
+            <div class="mb-6">
+                <a href="/" class="guest-brand" aria-label="Panthera">
+                    <x-application-logo />
+                    <span class="guest-brand-name">PANTHERA</span>
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="w-full sm:max-w-md px-6 py-6 bg-zinc-900 border border-zinc-800 shadow-2xl overflow-hidden rounded-xl">
                 {{ $slot }}
             </div>
         </div>

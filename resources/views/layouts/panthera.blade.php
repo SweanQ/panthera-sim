@@ -18,7 +18,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-8">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-white text-black font-bold flex items-center justify-center text-sm tracking-tighter">P</span>
+                    <img src="{{ asset('images/panthera/logo4.png') }}" alt="Panthera" class="w-8 h-8 rounded-lg object-contain">
                     <span class="font-semibold tracking-tight text-white text-base">PANTHERA <span class="text-zinc-500 font-normal text-xs ml-1">OPS</span></span>
                 </a>
 
